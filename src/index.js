@@ -6,6 +6,18 @@ const MAX_FIELD_LENGTHS = {
   program: 100,
   message: 5000,
 };
+const NEW_DESIGN_PAGES = new Set([
+  "/",
+  "/index.html",
+  "/year-round-care",
+  "/year-round-care.html",
+  "/seasonal-camps",
+  "/seasonal-camps.html",
+  "/enrichment",
+  "/enrichment.html",
+  "/gallery",
+  "/gallery.html",
+]);
 
 function withSecurityHeaders(response) {
   const headers = new Headers(response.headers);
@@ -226,9 +238,16 @@ export default {
       headers.set("Vary", "Accept");
     } else if (/\.(css|js)$/i.test(url.pathname)) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
-    } else if (url.pathname.endsWith(".html") || url.pathname === "/") {
+    } else if (
+      url.pathname.endsWith(".html") ||
+      url.pathname === "/" ||
+      NEW_DESIGN_PAGES.has(url.pathname)
+    ) {
       headers.set("Cache-Control", "public, max-age=3600, must-revalidate");
-      headers.set("Link", `<${url.origin}/styles.css>; rel=preload; as=style`);
+      const stylesheet = NEW_DESIGN_PAGES.has(url.pathname)
+        ? "/assets/css/style.css"
+        : "/styles.css";
+      headers.set("Link", `<${url.origin}${stylesheet}>; rel=preload; as=style`);
     } else {
       headers.set("Cache-Control", "public, max-age=3600, must-revalidate");
     }

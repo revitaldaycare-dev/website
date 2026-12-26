@@ -1,497 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-    <meta charset="UTF-8">
-
-    <!-- Performance: Resource Hints -->
-    <link rel="preconnect" href="https://revitaldaycare.com">
-    <link rel="preconnect" href="https://images.revitaldaycare.com" crossorigin>
-    <link rel="dns-prefetch" href="https://www.google.com">
-    <link rel="dns-prefetch" href="https://cloudflareinsights.com">
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-    
-    <!-- Preload critical resources -->
-    <link rel="preload" href="/styles.css" as="style">
-    <link rel="preload" href="/script.js?v=20261029" as="script">
-    <link rel="stylesheet" href="styles.css">
-    
-    <!-- Third-party preconnect -->
-    <link rel="preconnect" href="https://www.google-analytics.com">
-
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Revital Daycare in Winnetka, CA. A warm, personalized preschool for children ages 3-5. Play-based learning, low 6:1 ratio. Schedule a tour today.">
-    <meta name="author" content="Revital Daycare">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <title>Preschool in Winnetka, CA | Revital Daycare &amp; Pre-K</title>
-    <meta property="og:title" content="Preschool in Winnetka, CA | Revital Daycare &amp; Pre-K">
-    <meta property="og:description" content="Warm, personalized preschool for children ages 3-5 in Winnetka, CA. Play-based learning in a nurturing home environment. Schedule a tour.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://revitaldaycare.com/">
-    <meta property="og:image" content="https://revitaldaycare.com/images/og-image.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Preschool in Winnetka, CA | Revital Daycare &amp; Pre-K">
-    <meta name="twitter:description" content="Warm, personalized preschool for children ages 3-5 in Winnetka, CA. Play-based learning in a nurturing home environment. Schedule a tour.">
-    <meta name="twitter:image" content="https://revitaldaycare.com/images/og-image.png">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:site_name" content="Revital Daycare">
-    <link rel="canonical" href="https://revitaldaycare.com/">
-    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ChildCare",
-      "@id": "https://revitaldaycare.com/#childcare",
-      "name": "Revital Daycare",
-      "alternateName": "Revital Preschool",
-      "url": "https://revitaldaycare.com",
-      "logo": "https://revitaldaycare.com/images/og-image.png",
-      "image": "https://revitaldaycare.com/images/og-image.png",
-      "telephone": "+1-818-943-5983",
-      "email": "revitaldaycare@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "20628 Londelius St",
-        "addressLocality": "Winnetka",
-        "addressRegion": "CA",
-        "postalCode": "91306",
-        "addressCountry": "US"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 34.2290264,
-        "longitude": -118.5828195
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-        "opens": "06:30",
-        "closes": "18:00"
-      },
-      "priceRange": "$$",
-      "founder": {
-        "@type": "Person",
-        "name": "Revital Edry"
-      },
-      "employee": [
-        {"@type": "Person", "name": "Revital Edry", "jobTitle": "Teacher & Founder"},
-        {"@type": "Person", "name": "Itamar Nadjar", "jobTitle": "Assistant"}
-      ],
-      "sameAs": [
-        "https://www.google.com/maps/place/Revital+Daycare/@34.2290264,-118.5828195,17z/"
-      ],
-      "areaServed": [
-        {"@type": "City", "name": "Winnetka"},
-        {"@type": "City", "name": "Canoga Park"},
-        {"@type": "City", "name": "Woodland Hills"},
-        {"@type": "City", "name": "Chatsworth"}
-      ]
-    }
-    </script>
-    
-    
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revital Daycare | Licensed Childcare in Winnetka, CA</title>
+<meta name="description" content="Revital Daycare in Winnetka, CA. Licensed childcare for ages 2 to 6, seasonal camps and enrichment. Beyond the Ordinary.">
+<meta property="og:title" content="Revital Daycare | Licensed Childcare in Winnetka, CA">
+<meta property="og:description" content="Revital Daycare in Winnetka, CA. Licensed childcare for ages 2 to 6, seasonal camps and enrichment. Beyond the Ordinary.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://revitaldaycare.com/">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-    <!-- Navigation (shared header pattern) -->
-    <nav class="navbar" aria-label="Primary">
-        <div class="container">
-            <div class="nav-brand">
-                <a href="index.html" class="logo">Revital Daycare</a>
-            </div>
-            <ul id="primary-nav" class="nav-menu">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="program.html">Our Program</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="environment.html">Our Environment</a></li>
-                <li><a href="learning-in-action/">Learning in Action</a></li>
-                <li><a href="parent-reviews.html">Parent Reviews</a></li>
-                <li><a href="faq.html">FAQ</a></li>
-            </ul>
-            <a href="contact.html" class="btn-cta nav-cta-persistent" data-track="tour_cta_click" aria-label="Schedule a tour">Schedule a Tour</a>
-            <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-                <span></span><span></span><span></span>
-            </button>
+<body data-page="home">
+
+<!-- The menu is shared by every page. It is built in assets/js/site.js -->
+<div id="site-header"></div>
+
+<main id="main">
+
+  <!-- ============ TOP OF PAGE ============ -->
+  <section class="hero">
+    <div class="wash wash--pink"></div><div class="wash wash--blue"></div><div class="wash wash--sun"></div><div class="wash wash--lilac"></div>
+    <div class="wrap hero-grid">
+
+      <!-- The logo paints itself in over about eight and a half seconds, hair last. Tap the logo to replay.
+           It is the original drawing. The soft colour behind it is added by the animation. -->
+      <div class="hero-art logo-stage">
+        <div class="bloom bloom-1"></div>
+        <div class="bloom bloom-2"></div>
+        <div class="logo-draw" id="logo-draw" role="img" aria-label="Revital Daycare logo: a child with curly hair reading a big book">
+          <img src="assets/img/logo.png" alt="">
         </div>
-    </nav>
+      </div>
 
-    <main id="main-content">
+      <div class="hero-text">
+        <h1>Revital Daycare</h1>
+        <p class="tagline"><span class="brush brush--pink">Beyond the Ordinary</span></p>
+      </div>
 
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <h1>A Warm, Personalized Preschool in Winnetka for Ages 3–5</h1>
-            <p>Small-group, play-based Pre-K learning in a nurturing home environment where every child is known and supported.</p>
-            <a href="contact.html" class="btn btn-primary" data-track="tour_cta_click">Schedule a Tour</a>
-            <a href="program.html" class="btn btn-outline">See Our Program</a>
-            <p class="hero-badge" style="margin-top:1.5rem;font-size:0.95rem;opacity:0.9;">Licensed by CA Dept. of Social Services • CDSS License #197312451 • Ages 3–5 • 6:1 Ratio</p>
+      <div class="hero-actions">
+        <!-- The button and the phone number beside it both start a phone call to Revital. -->
+        <div class="cta-row">
+          <a class="btn" data-link="call" href="#"><span data-icon="phone"></span>Schedule a Tour</a>
+          <a class="hero-num" data-link="call" href="#"><small>Call or text</small><span data-site="phoneDisplay"></span></a>
         </div>
-        <picture>
-            <source srcset="images/staff-children-400w.webp 400w, images/staff-children-800w.webp 800w, images/staff-children.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" type="image/webp">
-            <img src="images/staff-children-400w.webp" srcset="images/staff-children-400w.webp 400w, images/staff-children-800w.webp 800w, images/staff-children.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" alt="Revital Edry working with children at Revital Daycare in Winnetka" width="1050" height="1400" loading="eager" fetchpriority="high" decoding="async" class="hero-img" style="max-width:100%;height:auto;border-radius:12px;margin-top:2rem;box-shadow:0 8px 32px rgba(0,0,0,.15);">
-          </picture>
-    </section>
+        <ul class="hero-chips">
+          <li><span class="tick" data-icon="check"></span><span>Licensed Childcare #<span data-site="licenseNumber"></span></span></li>
+          <li><span data-site="location"></span></li>
+          <li><span>Ages <span data-site="agesYearRound"></span></span></li>
+        </ul>
+      </div>
+    </div>
+    <img class="meadow" src="assets/art/meadow.webp" alt="" width="2016" height="568">
+  </section>
 
-    <!-- About Intro -->
-    <section class="why-choose" id="about-intro" style="background:var(--cream);">
-        <div class="container" style="max-width:800px;margin:auto;text-align:center;">
-            <h2>Welcome to Revital Daycare</h2>
-            <p>Revital Daycare is a family-owned preschool nestled in the heart of Winnetka, California. Founded by Revital Edry, a passionate early childhood educator with over ten years of experience, our center was created with a simple but powerful belief: children thrive when they are surrounded by caring adults who truly know them. We are licensed by the California Department of Social Services (CDSS License #197312451) and serve families from Winnetka, Woodland Hills, Canoga Park, and Chatsworth.</p>
-            <p>Unlike large chain daycares, Revital offers an intimate, home-like setting where your child is not just another face in the crowd. Our small size means we can focus on each child's unique interests, learning style, and developmental needs. Parents consistently tell us that their children are excited to come to school each morning — and that's the best compliment we could ask for. If you are looking for a preschool that balances structured learning with joyful play, we invite you to schedule a tour and see Revital for yourself.</p>
+  <!-- ============ WHAT WE OFFER + OUR HEARTS ============ -->
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>What We <span class="brush">Offer</span></h2>
+      </div>
+      <div class="cards">
+        <a class="card reveal" href="/year-round-care">
+          <img class="card-art" src="assets/art/bird-blue.webp" alt="">
+          <h3>Year-Round Care</h3>
+          <span class="card-go">Explore</span>
+        </a>
+        <a class="card reveal" href="/seasonal-camps">
+          <img class="card-art" src="assets/art/seasons-tree.webp" alt="">
+          <h3>Seasonal Camps</h3>
+          <span class="card-go">Explore</span>
+        </a>
+        <a class="card reveal" href="/enrichment">
+          <img class="card-art" src="assets/art/palette.webp" alt="">
+          <h3>Enrichment</h3>
+          <span class="card-go">Explore</span>
+        </a>
+        <a class="card reveal" href="/gallery">
+          <img class="card-art" src="assets/art/camera.webp" alt="">
+          <h3>Gallery</h3>
+          <span class="card-go">Explore</span>
+        </a>
+      </div>
+
+      <div class="hearts reveal">
+        <img src="assets/art/birds-three.webp" alt="" width="900" height="390">
+        <div>
+          <h2>Our <span class="brush brush--pink">Hearts</span></h2>
+          <!-- EDIT: the Our Hearts paragraph -->
+          <p>Every child is welcomed with warmth, care, and encouragement. Through hands-on play, sensory experiences, and creative exploration, children are supported as they grow socially, emotionally, cognitively, and physically. We celebrate each child’s imagination, encourage independence, and turn everyday moments into meaningful opportunities to learn and discover. Choosing care for your little one is a deeply personal decision, and we are honored to partner with your family as your child learns, grows, and thrives.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Section 1: Revital Difference -->
-    <section class="why-choose" id="difference">
-        <div class="container">
-            <h2>More Than Childcare. A Place to Grow.</h2>
-            <p class="section-subtitle" style="max-width:720px;margin:auto;text-align:center;">At Revital, we believe young children learn best when they feel safe, loved, curious, and connected. Our approach combines structured early learning with the freedom to explore, creating an environment where children develop confidence, independence, and a genuine love of learning that carries them into kindergarten and beyond.</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🏠</div>
-                    <h3>Small &amp; Personal</h3>
-                    <p>A home-like environment where children receive individual attention and are truly known. Our small group size means teachers can tailor activities to each child's interests and developmental stage, fostering deeper engagement and faster growth.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎨</div>
-                    <h3>Play-Based Learning</h3>
-                    <p>Inspired by Reggio Emilia, our curriculum lets children lead their own discovery through art, music, sensory play, and hands-on exploration. Children develop early literacy, numeracy, and problem-solving skills naturally through play-based activities designed to spark curiosity.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🌱</div>
-                    <h3>Growing Independence</h3>
-                    <p>Children explore, create, and discover at their own pace, making choices, building confidence, and solving problems. Our nurturing environment encourages children to take healthy risks, try new things, and develop the independence they will need in elementary school.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📱</div>
-                    <h3>Strong Family Communication</h3>
-                    <p>You will never wonder how your child's day went — we share photos, activity updates, and milestone notes through our parent communication app so you stay connected even during a busy workday. Many parents tell us these updates are the highlight of their afternoon.</p>
-                </div>
-            </div>
+  <!-- ============ GET TO KNOW REVITAL ============ -->
+  <section class="section clip know">
+    <div class="wash wash--lilac" style="left:-260px;top:-60px"></div>
+    <img class="art know-orchid" src="assets/art/bouquet-right.webp" alt="">
+    <div class="wrap split">
+      <!-- PHOTO A1: Revital, no children. Save it as photos/A1.jpg -->
+      <div class="photo photo--portrait tilt-l reveal" data-photo="A1" data-alt="Photo of Revital"></div>
+      <div class="reveal">
+        <h2>Get to Know <span class="brush">Revital!</span></h2>
+        <!-- EDIT: Revital's bio, in her own words -->
+        <div class="bio">
+          <p class="bio-quote">“Beyond the Ordinary”</p>
+          <p>It is no coincidence that I chose this phrase to describe myself. After many years of working with young children in various settings, I set myself a goal: to truly see each one of them! My aim is to draw upon all my knowledge and experience to create a safe place tailored to each child—aligned with their individual abilities, needs, and level.</p>
+          <p>I believe that childhood is a beautiful journey filled with curiosity, discovery, and endless possibilities.</p>
+          <p>Being an educator means more to me than teaching. It means creating meaningful connections, encouraging independence, inspiring creativity, and giving every child the confidence and freedom to explore the world around them.</p>
+          <p>I believe children learn best through hands-on experiences, play, imagination, and exploration. My goal is to create a warm and nurturing environment where every child feels valued, supported, and encouraged to grow at their own pace. Since every child is unique, and every child deserves the opportunity to shine.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Section 2: Typical Day -->
-    <section class="curriculum-section" id="typical-day" style="background:var(--cream);">
-        <div class="container">
-            <h2>What Does a Day at Revital Look Like?</h2>
-            <p class="section-subtitle" style="max-width:720px;margin:auto;text-align:center;">Every day combines learning, play, creativity, movement, social connection, and plenty of opportunities for children to explore at their own pace.</p>
-            <div class="features-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
-                <div class="feature-card"><div class="feature-icon">☀️</div><h3>Morning Welcome</h3><p>A warm, predictable start that helps every child settle in and reconnect with friends.</p></div>
-                <div class="feature-card"><div class="feature-icon">📚</div><h3>Learning Through Play</h3><p>Hands-on centers that weave early literacy, math, and science into imaginative play.</p></div>
-                <div class="feature-card"><div class="feature-icon">🖌️</div><h3>Creative Exploration</h3><p>Art, music, and dramatic play where expression and creativity lead the way.</p></div>
-                <div class="feature-card"><div class="feature-icon">🌳</div><h3>Outdoor Play</h3><p>Fresh air, physical activity, and nature exploration on our secure playground.</p></div>
-                <div class="feature-card"><div class="feature-icon">🤝</div><h3>Friendships &amp; Social Learning</h3><p>Guided sharing, turn-taking, and problem-solving that build empathy and teamwork.</p></div>
-                <div class="feature-card"><div class="feature-icon">😴</div><h3>Rest &amp; Recharge</h3><p>A calm wind-down with quiet reading or soft music to restore energy.</p></div>
-            </div>
-            <p style="text-align:center;margin-top:1.5rem;font-size:.9rem;color:var(--text);">
-              Specific arrival, midday, and pickup times are shared during tours —
-              book a visit to see the full rhythm.
-            </p>
-        </div>
-    </section>
+  <!-- ============ PHOTOS ============ -->
+  <section class="section section--tint clip">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">A Peek Inside</p>
+        <h2>Little Moments, Big <span class="brush">Discoveries</span></h2>
+      </div>
+      <!-- PHOTOS A2, A3, A4: save as photos/A2.jpg and so on -->
+      <div class="strip">
+        <div class="photo tilt-l reveal" data-photo="A2" data-alt="Home photo 2"></div>
+        <div class="photo tilt-r reveal" data-photo="A3" data-alt="Home photo 3"></div>
+        <div class="photo tilt-l reveal" data-photo="A4" data-alt="Home photo 4"></div>
+      </div>
+      <p style="text-align:center;margin:30px auto 0"><a class="btn btn--ghost" href="/gallery">See the gallery</a></p>
+    </div>
+  </section>
 
-    <!-- Section 3: Photography Gallery -->
-    <section class="gallery-section" id="gallery">
-        <div class="container">
-            <h2>Come See Where Your Child Will Learn, Play &amp; Grow</h2>
-            <p class="section-subtitle" style="max-width:680px;margin:auto;text-align:center;">Real moments from our home-like classroom and outdoor space in Winnetka.</p>
-            <div class="features-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
-                <picture>
-            <source srcset="images/staff-children-400w.webp 400w, images/staff-children-800w.webp 800w, images/staff-children.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" type="image/webp">
-            <img src="images/staff-children.jpg" srcset="images/staff-children-400w.webp 400w, images/staff-children-800w.webp 800w, images/staff-children.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" alt="Preschool teacher guiding children through hands-on learning activity at Revital Daycare in Winnetka, CA" width="1050" height="1400" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-          </picture>
-                <picture>
-            <source srcset="images/preschool-classroom-400w.webp 400w, images/preschool-classroom-800w.webp 800w, images/preschool-classroom.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" type="image/webp">
-            <img src="images/preschool-classroom.jpg" srcset="images/preschool-classroom-400w.webp 400w, images/preschool-classroom-800w.webp 800w, images/preschool-classroom.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" alt="Bright preschool classroom with learning centers and natural light at Revital Daycare, Winnetka" width="1050" height="1400" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-          </picture>
-                <picture>
-            <source srcset="images/outdoor-playground-400w.webp 400w, images/outdoor-playground-800w.webp 800w, images/outdoor-playground.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" type="image/webp">
-            <img src="images/outdoor-playground.jpg" srcset="images/outdoor-playground-400w.webp 400w, images/outdoor-playground-800w.webp 800w, images/outdoor-playground.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" alt="Preschool children playing on the outdoor playground at Revital Daycare in Winnetka, CA" width="1050" height="1400" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-          </picture>
-                <picture>
-            <source srcset="images/art-space-400w.webp 400w, images/art-space-800w.webp 800w, images/art-space.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" type="image/webp">
-            <img src="images/art-space.jpg" srcset="images/art-space-400w.webp 400w, images/art-space-800w.webp 800w, images/art-space.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" alt="Children creating art at the easel" width="1050" height="1400" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-          </picture>
-                <picture>
-            <source srcset="images/reading-corner-400w.webp 400w, images/reading-corner.webp 787w" sizes="(max-width: 600px) 400px, 787px" type="image/webp">
-            <img src="images/reading-corner.jpg" srcset="images/reading-corner-400w.webp 400w, images/reading-corner.webp 787w" sizes="(max-width: 600px) 400px, 787px" alt="Cozy reading corner with cushions and books" width="787" height="1400" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-          </picture>
-                <picture>
-            <source srcset="images/children-playing-400w.webp 400w, images/children-playing-800w.webp 800w, images/children-playing.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" type="image/webp">
-            <img src="images/children-playing.jpg" srcset="images/children-playing-400w.webp 400w, images/children-playing-800w.webp 800w, images/children-playing.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" alt="Preschool children playing together and building social skills indoors at Revital Daycare, Winnetka" width="1050" height="1400" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-          </picture>
-                <picture>
-            <source srcset="images/story-time-400w.webp 400w, images/story-time-800w.webp 800w, images/story-time.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" type="image/webp">
-            <img src="images/story-time.jpg" srcset="images/story-time-400w.webp 400w, images/story-time-800w.webp 800w, images/story-time.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" alt="Group story time on the rug" width="1050" height="1400" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-          </picture>
-                <picture>
-            <source srcset="images/nature-exploration-400w.webp 400w, images/nature-exploration-800w.webp 800w, images/nature-exploration.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" type="image/webp">
-            <img src="images/nature-exploration.jpg" srcset="images/nature-exploration-400w.webp 400w, images/nature-exploration-800w.webp 800w, images/nature-exploration.webp 1050w" sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1050px" alt="Preschool children exploring nature and plants in the outdoor garden area at Revital Daycare, Winnetka" width="1050" height="1400" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-          </picture>
-            </div>
-            <p style="text-align:center;margin-top:1.5rem;"><a href="environment.html" class="btn btn-primary">Take a Look Inside</a></p>
-        </div>
-    </section>
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="wash wash--green"></div>
+    <div class="wrap reveal">
+      <img class="contact-logo" src="assets/img/logo-green.png" alt="" width="967" height="1264">
+      <h2>Come Say <span class="brush">Hello!</span></h2>
+      <p>If you have any questions or would like to schedule a tour, please call or text Revital. We are happy to answer any questions you may have.</p>
+      <p><a class="num" data-link="call" href="#"><span data-site="phoneDisplay"></span></a></p>
+      <div class="cta-row">
+        <a class="btn" data-link="call" href="#"><span data-icon="phone"></span>Call</a>
+        <a class="btn btn--ghost" data-link="text" href="#"><span data-icon="chat"></span>Text</a>
+      </div>
+      <p class="small" style="margin-top:22px">Prefer email? <a data-link="email" href="#"><span data-site="email"></span></a><br>
+      See our days on Instagram: <a data-link="instagram" href="#"><span data-site="instagramHandle"></span></a></p>
+    </div>
+    <img class="meadow meadow--flip" src="assets/art/meadow.webp" alt="" width="2016" height="568" loading="lazy">
+  </section>
 
-    <!-- Section 3b: Learning in Action showcase -->
-    <section class="gallery-section" id="learning-in-action-preview" style="background:var(--cream);">
-        <div class="container">
-            <h2>Learning in Action</h2>
-            <p class="section-subtitle" style="max-width:680px;margin:auto;text-align:center;">A hands-on early childhood program where children explore nature, build life skills, create process art, tinker with loose parts and discover science. See the small moments that make big discoveries.</p>
-            <div class="features-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
-                <a href="learning-in-action/" style="display:block;border-radius:8px;overflow:hidden;">
-                    <img src="learning-in-action/assets/images/exploring-nature/01.jpg" alt="A child working soil in an outdoor planter" width="449" height="599" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-                </a>
-                <a href="learning-in-action/" style="display:block;border-radius:8px;overflow:hidden;">
-                    <img src="learning-in-action/assets/images/life-skills/05.jpg" alt="Toast topped with berries and spreads" width="799" height="599" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-                </a>
-                <a href="learning-in-action/" style="display:block;border-radius:8px;overflow:hidden;">
-                    <img src="learning-in-action/assets/images/process-art/02.jpg" alt="Broad pink, purple and blue brushstrokes" width="799" height="599" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-                </a>
-                <a href="learning-in-action/" style="display:block;border-radius:8px;overflow:hidden;">
-                    <img src="learning-in-action/assets/images/science/07.jpg" alt="Children at an outdoor water table" width="449" height="599" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;">
-                </a>
-            </div>
-            <p style="text-align:center;margin-top:1.5rem;"><a href="learning-in-action/" class="btn btn-primary">Explore Learning in Action</a></p>
-        </div>
-    </section>
+</main>
 
-    <!-- Section 4: Why Families Choose Revital -->
-    <section class="why-choose" id="why-choose" style="background:var(--light-gray);">
-        <div class="container">
-            <h2>Why Families Choose Revital</h2>
-            <p class="section-subtitle" style="max-width:680px;margin:auto;text-align:center;">Choosing childcare is a big decision. You want a place where your child is safe, cared for, learning, and genuinely happy to be there.</p>
-            <div class="features-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
-                <div class="feature-card"><div class="feature-icon">✓</div><h3>Licensed Family Childcare</h3><p>Regularly inspected and fully licensed by the CA Department of Social Services (License #197312451).</p></div>
-                <div class="feature-card"><div class="feature-icon">👥</div><h3>Small-Group Environment</h3><p>Our low 6:1 child-to-staff ratio ensures every child gets personalized attention.</p></div>
-                <div class="feature-card"><div class="feature-icon">🎨</div><h3>Play-Based Learning</h3><p>A curriculum inspired by Reggio Emilia that grows curiosity, creativity, and confidence.</p></div>
-                <div class="feature-card"><div class="feature-icon">👶</div><h3>Ages 3–5</h3><p>Developmentally matched activities for preschoolers and pre-K children.</p></div>
-                <div class="feature-card"><div class="feature-icon">📲</div><h3>Daily Parent Communication</h3><p>Photos, updates, and milestone notes keep you connected to your child's day.</p></div>
-                <div class="feature-card"><div class="feature-icon">❤️</div><h3>Social-Emotional Development</h3><p>Structured opportunities to share, take turns, and build lasting friendships.</p></div>
-                <div class="feature-card"><div class="feature-icon">🔒</div><h3>Safe, Nurturing Environment</h3><p>Secure entry, CPR/First Aid-certified staff, and regular safety routines.</p></div>
-            </div>
-        </div>
-    </section>
+<!-- The footer is shared by every page. Phone, email and hours come from assets/js/site-settings.js -->
+<div id="site-footer"></div>
 
-    <!-- Section 5: Reviews -->
-    <section class="testimonials" id="reviews">
-        <div class="container">
-            <h2>Loved by Families</h2>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <p class="stars">★★★★★</p>
-                    <p class="quote">"Revital has been wonderful for our daughter. The staff is caring and attentive, and we love seeing how much she's grown!"</p>
-                    <p class="author">- Sarah Mitchell, Winnetka &middot; March 2026</p>
-                </div>
-                <div class="testimonial-card">
-                    <p class="stars">★★★★★</p>
-                    <p class="quote">"My son looks forward to coming to daycare every day. The activities are creative and the communication with parents is excellent."</p>
-                    <p class="author">- David Kim, Woodland Hills &middot; January 2026</p>
-                </div>
-                <div class="testimonial-card">
-                    <p class="stars">★★★★★</p>
-                    <p class="quote">"Professional, clean facility with staff who genuinely care about the children. Highly recommended to any family in Winnetka!"</p>
-                    <p class="author">- Jennifer Lopez, Canoga Park &middot; February 2026</p>
-                </div>
-            </div>
-            <p style="text-align:center;margin-top:1.5rem;"><a href="parent-reviews.html" class="btn btn-outline">Read More Parent Reviews</a></p>
-        </div>
-    </section>
-
-    <!-- Section 6: Programs -->
-    <section class="programs-preview" id="programs">
-        <div class="container">
-            <h2>Learning Designed for the Early Years</h2>
-            <p class="section-subtitle" style="max-width:680px;margin:auto;text-align:center;">Our program is designed to meet children where they are and help them take their next steps with confidence.</p>
-            <div class="programs-grid">
-                <div class="program-card">
-                    <h3>Preschool (Ages 3-4)</h3>
-                    <p>Kindergarten-readiness foundations built through hands-on learning and play.</p>
-                    <ul>
-                        <li>Pre-K curriculum</li>
-                        <li>Academic readiness</li>
-                        <li>Structured learning activities</li>
-                    </ul>
-                    <a href="program.html#preschool" class="btn btn-primary">Explore Preschool</a>
-                </div>
-                <div class="program-card">
-                    <h3>Pre-K &amp; Kindergarten Prep (Ages 4-5)</h3>
-                    <p>Confident transition to elementary school through early literacy and problem-solving.</p>
-                    <ul>
-                        <li>Early literacy and phonics</li>
-                        <li>Math and problem-solving</li>
-                        <li>Social-emotional and self-regulation skills</li>
-                    </ul>
-                    <a href="program.html#prek" class="btn btn-primary">Explore Pre-K</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section 7: About Founder -->
-    <section class="team-section" id="about-founder" style="background:var(--light-gray);">
-        <div class="container">
-            <h2>Meet the People Behind Revital</h2>
-            <p class="section-subtitle" style="max-width:680px;margin:auto;text-align:center;">Revital was created with a simple belief: children thrive when surrounded by caring adults who truly know them.</p>
-            <div class="team-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;justify-items:center;">
-                <div class="team-member" style="text-align:center;">
-                    <img src="images/team-revital-400w.webp" srcset="images/team-revital-400w.webp 400w, images/team-revital-800w.webp 800w, images/team-revital.webp 1050w" sizes="(max-width: 600px) 140px, (max-width: 1000px) 140px, 140px" alt="Revital Edry, founder and teacher" width="140" height="140" loading="lazy" decoding="async" style="width:140px;height:140px;border-radius:50%;object-fit:cover;">
-                    <h3>Revital Edry</h3>
-                    <p>Teacher &amp; Founder</p>
-                    <p>Revital is a dedicated early childhood educator with 10 years of experience working with preschool-aged children.</p>
-                </div>
-                <div class="team-member" style="text-align:center;">
-                    <img src="images/team-itamar-400w.webp" srcset="images/team-itamar-400w.webp 400w, images/team-itamar-800w.webp 800w, images/team-itamar.webp 1050w" sizes="(max-width: 600px) 140px, (max-width: 1000px) 140px, 140px" alt="Itamar Nadjar, assistant teacher" width="140" height="140" loading="lazy" decoding="async" style="width:140px;height:140px;border-radius:50%;object-fit:cover;">
-                    <h3>Itamar Nadjar</h3>
-                    <p>Assistant</p>
-                </div>
-            </div>
-            <p style="text-align:center;margin-top:1.5rem;"><a href="about.html" class="btn btn-primary">Learn About Revital</a></p>
-        </div>
-    </section>
-
-    <!-- Section 8: FAQ -->
-    <section class="faq" id="faq">
-        <div class="container">
-            <h2>Questions We Hear</h2>
-            <div class="faq-grid" style="max-width:760px;margin:auto;">
-                <div class="faq-item">
-                    <details>
-                        <summary>What ages does Revital serve?</summary>
-                        <p>We serve children ages 3 through 5 years in our preschool and Pre-K programs.</p>
-                    </details>
-                </div>
-                <div class="faq-item">
-                    <details>
-                        <summary>Where is Revital Daycare located?</summary>
-                        <p>20628 Londelius St, Winnetka, CA 91306. Conveniently serving families in Winnetka, Woodland Hills, and Canoga Park.</p>
-                    </details>
-                </div>
-                <div class="faq-item">
-                    <details>
-                        <summary>What are your hours?</summary>
-                        <p>Monday through Friday, 6:30 AM to 6:00 PM. We're closed on weekends and major holidays.</p>
-                    </details>
-                </div>
-                <div class="faq-item">
-                    <details>
-                        <summary>What is your child-to-staff ratio?</summary>
-                        <p>We maintain a low 6:1 child-to-staff ratio across our preschool programs.</p>
-                    </details>
-                </div>
-                <div class="faq-item">
-                    <details>
-                        <summary>How do I schedule a tour?</summary>
-                        <p>Contact us by phone, email, or the form on our Contact page. Tours are free and available throughout the week.</p>
-                    </details>
-                </div>
-                <div class="faq-item">
-                    <details>
-                        <summary>Is Revital licensed?</summary>
-                        <p>Yes — we are licensed by the CA Department of Social Services (CDSS License #197312451).</p>
-                    </details>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section 9: Service Areas -->
-    <section class="service-areas" style="background:var(--light-gray);padding:3rem 0;">
-        <div class="container">
-            <h2 style="text-align:center;">Serving Families Across the West Valley</h2>
-            <p class="section-subtitle" style="max-width:680px;margin:auto;text-align:center;">Revital Daycare is conveniently located in Winnetka, just minutes from the Ventura (101) Freeway. We welcome families from throughout the West San Fernando Valley.</p>
-            <div class="features-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:1.5rem;">
-                <div class="feature-card" style="text-align:center;">
-                    <h3>Winnetka</h3>
-                    <p>Our home base. A nurturing preschool right in your neighborhood on Londelius Street.</p>
-                    <a href="about.html" class="btn btn-primary" style="margin-top:0.5rem;">About Our Location</a>
-                </div>
-                <div class="feature-card" style="text-align:center;">
-                    <h3>Woodland Hills</h3>
-                    <p>Quality early education just minutes from Warner Center and The Village.</p>
-                    <a href="woodland-hills.html" class="btn btn-primary" style="margin-top:0.5rem;">Preschool for Woodland Hills</a>
-                </div>
-                <div class="feature-card" style="text-align:center;">
-                    <h3>Canoga Park</h3>
-                    <p>Nurturing preschool options conveniently located near Topanga Canyon Blvd.</p>
-                    <a href="canoga-park.html" class="btn btn-primary" style="margin-top:0.5rem;">Preschool for Canoga Park</a>
-                </div>
-                <div class="feature-card" style="text-align:center;">
-                    <h3>Chatsworth</h3>
-                    <p>Quality childcare for families near the Devonshire and Plummer corridors.</p>
-                    <a href="chatsworth.html" class="btn btn-primary" style="margin-top:0.5rem;">Preschool for Chatsworth</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section 10: Final CTA -->
-    <section class="cta-section" style="background:var(--primary);">
-        <div class="container">
-            <h2 style="color:var(--cream);">Come Meet Us</h2>
-            <p style="color:var(--cream);">The best way to know whether Revital is the right fit is to come see it for yourself. Take a tour, meet us, and ask every question you have.</p>
-            <a href="contact.html" class="btn btn-light" data-track="tour_cta_click">Schedule a Tour</a>
-            <a href="contact.html" class="btn btn-outline" style="margin-left:10px;color:var(--cream);border-color:var(--cream);">Contact Revital</a>
-        </div>
-    </section>
-
-    <!-- Review CTA (preserved from existing content) -->
-    <section class="review-section" style="background:var(--secondary);padding:2rem 0;text-align:center;">
-        <div class="container">
-            <h2 style="color:#1a1a1a;margin-bottom:0.5rem;">Love Revital Daycare?</h2>
-            <p style="color:#1a1a1a;margin-bottom:1rem;">Share your experience and help other families find us!</p>
-            <a href="https://www.google.com/maps/place/Revital+Daycare/@34.2290264,-118.5828195,17z/" target="_blank" rel="noopener" class="btn btn-light">⭐ Leave a Google Review</a>
-        </div>
-    </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Revital Daycare</h3>
-                    <p>20628 Londelius St<br>Winnetka, CA 91306</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Contact</h3>
-                    <p>Phone: <a href="tel:+1-818-943-5983">(818) 943-5983</a><br>
-                    Email: <a href="mailto:revitaldaycare@gmail.com">revitaldaycare@gmail.com</a></p>
-                </div>
-                <div class="footer-section">
-                    <h3>Hours</h3>
-                    <p>Monday - Friday<br>6:30 AM - 6:00 PM</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <p><a href="program.html">Our Program</a><br>
-                    <a href="curriculum.html">Curriculum</a><br>
-                    <a href="about.html">About Us</a><br>
-                    <a href="environment.html">Our Environment</a><br>
-                    <a href="safety.html">Safety &amp; Certifications</a><br>
-                    <a href="parent-reviews.html">Parent Reviews</a><br>
-                    <a href="blog.html">Blog</a><br>
-                    <a href="faq.html">FAQ</a><br>
-                    <a href="/learning-in-action/">Learning in Action</a><br>
-                    <a href="contact.html">Contact</a></p>
-                </div>
-                <div class="footer-section">
-                    <h3>Service Areas</h3>
-                    <p><a href="woodland-hills.html">Woodland Hills</a><br>
-                    <a href="canoga-park.html">Canoga Park</a><br>
-                    <a href="chatsworth.html">Chatsworth</a></p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Revital Daycare. All rights reserved. | Licensed by CA Dept. of Social Services (CDSS License #197312451) | <a href="privacy.html">Privacy Policy</a></p>
-            </div>
-        </div>
-    </footer>
-
-        <script src="schemas.js" defer></script>
-    <script src="/script.js?v=20261029" defer></script>
-
+<script src="assets/js/site-settings.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>
