@@ -1,7 +1,21 @@
-const CACHE_NAME = 'revital-daycare-v2';
+const CACHE_NAME = 'revital-daycare-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
+  '/year-round-care',
+  '/year-round-care.html',
+  '/seasonal-camps',
+  '/seasonal-camps.html',
+  '/enrichment',
+  '/enrichment.html',
+  '/gallery',
+  '/gallery.html',
+  '/assets/css/style.css',
+  '/assets/js/site-settings.js',
+  '/assets/js/site.js',
+  '/assets/img/favicon.png',
+  '/assets/img/logo.png',
+  '/assets/img/logo-green.png',
   '/styles.css',
   '/script.js',
   '/schemas.js',
