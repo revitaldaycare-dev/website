@@ -101,8 +101,9 @@ window.SITE = {
   ],
 
   /* ---------- GALLERY ----------
-     Each category has its own folder inside  photos/gallery/
-     Name the photos 1.jpg, 2.jpg, 3.jpg ... (no gaps) and they show up by themselves. */
+     Each category has its own folder inside photos/gallery/.
+     Add category names here and matching photo cards in gallery.html.
+     Each card needs optimized full-size and square thumbnail WebP files. */
   gallery: [
     { name: "Exploring Nature", folder: "exploring-nature" },
     { name: "Life Skills",      folder: "life-skills" },

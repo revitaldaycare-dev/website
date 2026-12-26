@@ -1,4 +1,4 @@
-const CACHE_NAME = 'revital-daycare-v3';
+const CACHE_NAME = 'revital-daycare-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

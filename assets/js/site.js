@@ -116,37 +116,45 @@
     if (k === "instagram") { a.target = "_blank"; a.rel = "noopener"; }
   });
 
-  /* ---------- photo spots ----------
-     <div class="photo" data-photo="A1" data-alt="Describe the photo"></div>
-     looks for photos/A1.jpg (or .jpeg .png .webp). */
-  var EXT = ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG"];
-  function tryImage(base, alt, onOk, onFail) {
-    var i = 0, img = new Image();
+  /* ---------- photo spots ---------- */
+  function tryImage(base, alt, extension, onOk, onFail) {
+    var img = new Image();
     img.alt = alt || "";
     img.onload = function () { onOk(img); };
-    img.onerror = function () {
-      i += 1;
-      if (i < EXT.length) { img.src = base + "." + EXT[i]; } else { onFail(); }
-    };
-    img.src = base + "." + EXT[0];
+    img.onerror = onFail;
+    img.src = base + "." + extension;
+  }
+  function loadPhoto(box) {
+    var id = box.getAttribute("data-photo");
+    tryImage("/photos/" + id, box.getAttribute("data-alt"), box.getAttribute("data-ext") || "jpg", function (img) {
+      box.classList.add("has-img");
+      /* the frame takes the shape of the photo, so nothing is cut off */
+      var r = img.naturalWidth / img.naturalHeight;
+      if (r > 0) { box.style.aspectRatio = String(Math.max(0.66, Math.min(1.6, r))); box.classList.add(r < 0.95 ? "is-tall" : "is-wide"); }
+      box.appendChild(img);
+      if (S.showPhotoNumbers) { var tag = d.createElement("span"); tag.className = "ph-num"; tag.textContent = id; box.appendChild(tag); }
+    }, function () {
+      if (S.hideEmptyPhotos) { box.classList.add("is-hidden"); return; }
+      box.classList.add("is-empty");
+      box.innerHTML = '<span class="ph-id">' + id + '</span><span class="ph-note">' + (box.getAttribute("data-alt") || "Photo") + "</span>";
+    });
   }
   function initPhotos(root) {
-    (root || d).querySelectorAll(".photo[data-photo]:not([data-ready])").forEach(function (box) {
-      box.setAttribute("data-ready", "1");
-      var id = box.getAttribute("data-photo");
-      tryImage("photos/" + id, box.getAttribute("data-alt"), function (img) {
-        box.classList.add("has-img");
-        /* the frame takes the shape of the photo, so nothing is cut off */
-        var r = img.naturalWidth / img.naturalHeight;
-        if (r > 0) { box.style.aspectRatio = String(Math.max(0.66, Math.min(1.6, r))); box.classList.add(r < 0.95 ? "is-tall" : "is-wide"); }
-        box.appendChild(img);
-        if (S.showPhotoNumbers) { var tag = d.createElement("span"); tag.className = "ph-num"; tag.textContent = id; box.appendChild(tag); }
-      }, function () {
-        if (S.hideEmptyPhotos) { box.classList.add("is-hidden"); return; }
-        box.classList.add("is-empty");
-        box.innerHTML = '<span class="ph-id">' + id + '</span><span class="ph-note">' + (box.getAttribute("data-alt") || "Photo") + "</span>";
+    var boxes = Array.prototype.slice.call((root || d).querySelectorAll(".photo[data-photo]:not([data-ready])"));
+    boxes.forEach(function (box) { box.setAttribute("data-ready", "1"); });
+    if (!("IntersectionObserver" in window)) {
+      boxes.forEach(loadPhoto);
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries, currentObserver) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          currentObserver.unobserve(entry.target);
+          loadPhoto(entry.target);
+        }
       });
-    });
+    }, { rootMargin: "200px 0px" });
+    boxes.forEach(function (box) { observer.observe(box); });
   }
 
   /* ---------- seasonal camps ---------- */
@@ -212,7 +220,23 @@
   /* ---------- gallery ---------- */
   var grid = d.getElementById("gallery-grid");
   if (grid) {
-    var filters = d.getElementById("gallery-filters"), found = 0, pending = (S.gallery || []).length;
+    var filters = d.getElementById("gallery-filters"), failed = 0;
+    var items = Array.prototype.slice.call(grid.querySelectorAll(".g-item"));
+    var expected = items.length;
+    var loadGalleryImage = function (img) {
+      var src = img.getAttribute("data-src");
+      if (!src) { return; }
+      img.removeAttribute("data-src");
+      img.src = src;
+    };
+    var galleryObserver = "IntersectionObserver" in window ? new IntersectionObserver(function (entries, currentObserver) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          currentObserver.unobserve(entry.target);
+          loadGalleryImage(entry.target);
+        }
+      });
+    }, { rootMargin: "250px 0px" }) : null;
     filters.innerHTML = '<button type="button" class="filter is-on" data-cat="all">All</button>' +
       S.gallery.map(function (g) { return '<button type="button" class="filter" data-cat="' + g.folder + '">' + g.name + "</button>"; }).join("");
     filters.addEventListener("click", function (e) {
@@ -223,45 +247,36 @@
         it.hidden = !(cat === "all" || it.getAttribute("data-cat") === cat);
       });
     });
-    var tile = function (g, n) {
-      var el = d.createElement("button");
-      el.type = "button"; el.className = "g-item"; el.setAttribute("data-cat", g.folder);
-      return el;
+    var showEmpty = function () {
+      grid.innerHTML = '<p class="g-soon">Photos are on their way. Follow us on Instagram to see what we are up to.</p>';
     };
-    var doneOne = function () {
-      pending -= 1;
-      if (pending === 0 && found === 0) {
+    items.forEach(function (el) {
+      var img = el.querySelector("img");
+      if (!img) { return; }
+      img.onerror = function () {
         if (S.hideEmptyPhotos) {
-          grid.innerHTML = '<p class="g-soon">Photos are on their way. Follow us on Instagram to see what we are up to.</p>';
-          return;
+          el.classList.add("is-hidden");
+        } else {
+          el.classList.add("is-empty");
+          el.disabled = true;
+          el.innerHTML = '<span class="ph-id">' + img.alt + '</span><span class="ph-note">Photo unavailable</span>';
         }
-        S.gallery.forEach(function (g) {
-          for (var n = 1; n <= 2; n += 1) {
-            var el = tile(g, n); el.classList.add("is-empty"); el.disabled = true;
-            el.innerHTML = '<span class="ph-id">' + g.name + " " + n + '</span><span class="ph-note">photos/gallery/' + g.folder + "/" + n + ".jpg</span>";
-            grid.appendChild(el);
-          }
-        });
-      }
-    };
-    S.gallery.forEach(function (g) {
-      var load = function (n) {
-        if (n > 80) { doneOne(); return; }
-        tryImage("photos/gallery/" + g.folder + "/" + n, g.name + " photo " + n, function (img) {
-          found += 1;
-          var el = tile(g, n); el.appendChild(img);
-          el.setAttribute("aria-label", "Open " + g.name + " photo " + n);
-          grid.appendChild(el);
-          load(n + 1);
-        }, doneOne);
+        failed += 1;
+        if (failed === expected && S.hideEmptyPhotos) { showEmpty(); }
       };
-      load(1);
+      if (galleryObserver) { galleryObserver.observe(img); } else { loadGalleryImage(img); }
     });
+    if (expected === 0) { showEmpty(); }
     var box = d.getElementById("lightbox");
     grid.addEventListener("click", function (e) {
       var it = e.target.closest(".g-item"); var im = it && it.querySelector("img");
       if (!im || !box.showModal) { return; }
-      box.querySelector("img").src = im.src; box.querySelector("img").alt = im.alt;
+      var src = im.getAttribute("data-full-src") || im.getAttribute("data-src") || im.src;
+      if (im.hasAttribute("data-src")) {
+        if (galleryObserver) { galleryObserver.unobserve(im); }
+        loadGalleryImage(im);
+      }
+      box.querySelector("img").src = src; box.querySelector("img").alt = im.alt;
       box.showModal();
     });
     if (box) { box.addEventListener("click", function () { box.close(); }); }
