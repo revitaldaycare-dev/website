@@ -252,7 +252,12 @@ export default {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
       headers.set("Vary", "Accept");
     } else if (/\.(css|js)$/i.test(url.pathname)) {
-      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      headers.set(
+        "Cache-Control",
+        url.pathname.startsWith("/learning-in-action/")
+          ? "public, max-age=3600"
+          : "public, max-age=31536000, immutable"
+      );
     } else if (
       url.pathname.endsWith(".html") ||
       url.pathname === "/" ||

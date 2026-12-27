@@ -4,6 +4,8 @@
 /seasonal-camps /seasonal-camps.html 200
 /enrichment /enrichment.html 200
 /gallery /gallery.html 200
+/learning-in-action /learning-in-action/index.html 200
+/learning-in-action/ /learning-in-action/index.html 200
 
 # Legacy pages consolidated into the new design.
 /program.html /year-round-care 301
@@ -14,9 +16,6 @@
 /curriculum /year-round-care 301
 /environment.html /gallery 301
 /environment /gallery 301
-/learning-in-action /gallery 301
-/learning-in-action/ /gallery 301
-/learning-in-action/* /gallery 301
 /about.html / 301
 /about / 301
 /safety.html / 301
