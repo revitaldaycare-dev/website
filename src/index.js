@@ -18,6 +18,7 @@ const NEW_DESIGN_PAGES = new Set([
   "/gallery",
   "/gallery.html",
 ]);
+const TRACKING_QUERY_PARAMS = new Set(["fbclid", "gclid"]);
 
 function withSecurityHeaders(response) {
   const headers = new Headers(response.headers);
@@ -37,6 +38,20 @@ function withSecurityHeaders(response) {
     statusText: response.statusText,
     headers,
   });
+}
+
+function withoutTrackingParameters(request) {
+  if (request.method !== "GET" && request.method !== "HEAD") return request;
+
+  const url = new URL(request.url);
+  for (const name of [...url.searchParams.keys()]) {
+    const normalizedName = name.toLowerCase();
+    if (normalizedName.startsWith("utm_") || TRACKING_QUERY_PARAMS.has(normalizedName)) {
+      url.searchParams.delete(name);
+    }
+  }
+
+  return url.href === request.url ? request : new Request(url, request);
 }
 
 function contactResponse(payload, status, extraHeaders = {}) {
@@ -230,7 +245,7 @@ export default {
       }, 200);
     }
 
-    const response = await env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(withoutTrackingParameters(request));
     const headers = new Headers(response.headers);
 
     if (/\.(webp|jpg|jpeg|png|gif|svg|ico)$/i.test(url.pathname)) {
