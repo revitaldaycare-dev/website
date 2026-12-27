@@ -53,6 +53,7 @@
     { id: "enrichment", label: "Enrichment",      href: "/enrichment" },
     { id: "gallery",    label: "Gallery",         href: "/gallery" }
   ];
+  var FOOTER_LINKS = NAV.concat([{ label: "Learning in Action", href: "/learning-in-action/" }]);
   var tel = "tel:" + S.phoneDial, sms = "sms:" + S.phoneDial;
   var mailto = "mailto:" + S.email, insta = "https://www.instagram.com/" + S.instagram + "/";
 
@@ -89,7 +90,7 @@
           '<a href="' + insta + '" target="_blank" rel="noopener">' + icon("insta") + "@" + S.instagram + "</a>" +
         "</div>" +
         '<div class="f-col"><p class="f-head">Explore</p>' +
-          NAV.map(function (n) { return '<a href="' + n.href + '">' + n.label + "</a>"; }).join("") +
+          FOOTER_LINKS.map(function (n) { return '<a href="' + n.href + '">' + n.label + "</a>"; }).join("") +
         "</div>" +
         '<div class="f-note"><p>' + S.location + "</p><p>" + S.serviceAreas + "</p>" +
           "<p>Licensed childcare · CA License #" + S.licenseNumber + "</p>" +
