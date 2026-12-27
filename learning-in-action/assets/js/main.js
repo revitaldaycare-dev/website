@@ -87,31 +87,29 @@
   const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
   const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
   const countLabel = document.querySelector("[data-gallery-count]");
-  const categoryNames = {
-    all: "all learning areas",
-    "exploring-nature": "Exploring nature",
-    "life-skills": "Life skills",
-    "loose-parts": "Loose parts",
-    "process-art": "Process art",
-    science: "Science",
-  };
 
   const applyFilter = (filter) => {
     galleryItems.forEach((item) => {
       item.hidden = filter !== "all" && item.dataset.category !== filter;
     });
 
+    let activeButton = null;
     filterButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+      const active = button.dataset.filter === filter;
+      if (active) activeButton = button;
+      button.setAttribute("aria-pressed", String(active));
     });
 
     if (countLabel) {
       const visible = galleryItems.filter((item) => !item.hidden).length;
-      const name = categoryNames[filter] || "this learning area";
-      countLabel.textContent =
-        filter === "all"
-          ? `Showing all ${visible} moments`
-          : `Showing ${visible} in ${name}`;
+      if (filter === "all") {
+        countLabel.textContent = `Showing all ${visible} moments`;
+      } else {
+        // Filter buttons are generated from gallery.json; reuse their label so
+        // new learning areas work without changing this script.
+        const name = activeButton?.textContent.trim() || "this learning area";
+        countLabel.textContent = `Showing ${visible} in ${name}`;
+      }
     }
   };
 
