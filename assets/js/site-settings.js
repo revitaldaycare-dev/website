@@ -32,9 +32,9 @@ window.SITE = {
   ],
 
   /* ---------- AGES ---------- */
-  agesYearRound:  "2 to 6",
-  agesCamps:      "2 to 6",
-  agesEnrichment: "2 to 6",
+  agesYearRound:  "3 to 5",
+  agesCamps:      "3 to 5",
+  agesEnrichment: "3 to 5",
 
   /* ---------- AREAS (one sentence in the footer, helps local searches) ---------- */
   serviceAreas: "Serving families in Winnetka, Woodland Hills, Tarzana, Northridge, Canoga Park, Chatsworth and all surrounding areas.",

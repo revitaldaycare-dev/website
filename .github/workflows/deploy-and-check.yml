@@ -30,7 +30,7 @@ jobs:
 
       - name: Check apex returns 200
         run: |
-          for path in "/" "/about.html" "/contact.html" "/sitemap.xml" "/robots.txt"; do
+          for path in "/" "/year-round-care" "/seasonal-camps" "/enrichment" "/gallery" "/winnetka" "/sitemap.xml" "/robots.txt"; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "https://revitaldaycare.com${path}")
             if [ "$code" != "200" ]; then
               echo "FAIL: ${path} returned ${code}"

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'revital-daycare-v4';
+const CACHE_NAME = 'revital-daycare-v5';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -56,25 +56,29 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
+
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) {
-        event.waitUntil(
-          fetch(event.request).then(response => {
+    event.request.mode === 'navigate'
+      ? fetch(event.request).then(response => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          }
+          return response;
+        }).catch(() => caches.match(event.request).then(cached => cached || caches.match('/')))
+      : caches.match(event.request).then(cached => {
+          const network = fetch(event.request).then(response => {
             if (response.ok) {
-              caches.open(CACHE_NAME).then(cache => cache.put(event.request, response));
+              caches.open(CACHE_NAME).then(cache => cache.put(event.request, response.clone()));
             }
-          }).catch(() => {})
-        );
-        return cached;
-      }
-      return fetch(event.request).then(response => {
-        if (response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
-        }
-        return response;
-      });
-    })
+            return response;
+          }).catch(error => {
+            if (cached) return cached;
+            throw error;
+          });
+          return cached || network;
+        })
   );
 });
