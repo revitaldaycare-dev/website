@@ -77,6 +77,11 @@ gain; **P2** = polish/maintenance.
 
 **Done when:** `rg '195700750|197312451'` shows a single value used consistently everywhere.
 
+**Same fix, hours:** Legacy pages (`winnetka.html`, `404.html`) show `6:30 AM - 6:00 PM` in
+their footer while their own JSON-LD and `site-settings.js` say `8:00 AM - 4:00 PM`
+(Mon–Thu, Fri to 3:00 PM). Confirm real hours with the owner and make footer, `site-settings.js`
+and all JSON-LD agree. (Live audit 2026-12-30.)
+
 ### P0-2. Publish a live Privacy Policy page
 
 **Problem:** `/privacy` and `/privacy.html` currently 301 to `/`; there is no reachable policy.
@@ -126,6 +131,13 @@ also return `200` (canonical resolves this, so lower risk).
   `.html` (drop the `200` rewrites).
 - Update canonical tags, `_redirects`, `sitemap.xml` and internal links to match.
 - Refresh `lastmod` dates whenever a page's content changes (or generate them in CI).
+
+**Also seen live (2026-12-30):** `/index.html`, `/year-round-care.html` (and the other
+new-design `.html` aliases), `/learning-in-action` (no trailing slash) and
+`/team/revital-edry` return `200` duplicates alongside their canonical URL; `/about/`,
+`/winnetka/` and `/year-round-care/` return `404` while the non-slash form works; and
+`http://www.` → `https://www.` → apex is a two-hop redirect. All have correct canonical tags
+today, so this is low-risk cleanup: 301 alternate forms to the canonical URL in one hop.
 
 **Done when:** every URL in `sitemap.xml` returns `200` and its canonical equals its own URL;
 no alternate URL returns `200` without pointing to the canonical.
@@ -178,6 +190,10 @@ JavaScript from `site-settings.js`, so crawlers and no-JS visitors see little. `
   `/year-round-care` and `/learning-in-action/` on the thin pages.
 - Add descriptive copy around the gallery on `/gallery` (what each area is, link to Learning in
   Action).
+- **No-JS content:** on the new-design pages the shared header/nav/footer, contact links, phone
+  number and camp cards are inserted by JavaScript; raw HTML contains `#` placeholders and only
+  a handful of real links. Rendering the header/footer (or at least nav links and contact
+  details) as static HTML would improve crawl reliability, no-JS usability and accessibility.
 
 **Done when:** each core page has ≥ 250 words of static, useful copy and passes the JSON-LD
 check.

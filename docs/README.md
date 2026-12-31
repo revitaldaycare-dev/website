@@ -38,6 +38,7 @@ Internal documentation for the Revital Daycare website repo. Nothing in `docs/` 
 
 ## Setup
 
+- [PUSHING-THE-WEBSITE.md](setup/PUSHING-THE-WEBSITE.md) — how to publish updates (GitHub Desktop/CLI), verify the Actions deploy, and roll back. Replaces the December 17 flash-drive walkthrough.
 - [SETUP-CLOUDFLARE-EMAIL.md](setup/SETUP-CLOUDFLARE-EMAIL.md) — historical Pages Functions notes; the live contact endpoint is the Worker `/api/contact` in `src/index.js`.
 
 > Older docs describe the pre-December 2026 site (legacy redirect pages, `schemas.js`, `styles.css`/`script.js` at the repo root, Lighthouse scores from that version). Treat current code, [AGENTS.md](../AGENTS.md) and the December 2026 plan as authoritative.
