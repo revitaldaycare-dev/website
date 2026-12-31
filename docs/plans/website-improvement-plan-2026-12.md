@@ -25,6 +25,12 @@ Completed in December 2026:
 - Docs moved into `docs/`; root `README.md` added; stale `src/lighthouse-worker.js`,
   `.pagesignore` and empty `GEMINI.md` removed.
 
+Live measurement (Playwright 1.66 + axe-core 4.14 + Lighthouse 13.9, 2026-12-30): Lighthouse
+averages are Performance 93.1 mobile / 97.5 desktop, Accessibility 98.2, Best Practices 91.3,
+SEO 100. The full results, including the performance and accessibility findings that feed the
+items below, are in
+[docs/audits/PLAYWRIGHT-LIGHTHOUSE-AUDIT-2026-12-30.md](../audits/PLAYWRIGHT-LIGHTHOUSE-AUDIT-2026-12-30.md).
+
 Still true today:
 
 | Area | Current state |

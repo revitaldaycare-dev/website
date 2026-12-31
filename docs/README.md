@@ -5,6 +5,7 @@ Internal documentation for the Revital Daycare website repo. Nothing in `docs/` 
 ## Current
 
 - [website-improvement-plan-2026-12.md](plans/website-improvement-plan-2026-12.md) — prioritized improvement plan as of December 30, 2026 (start here).
+- [PLAYWRIGHT-LIGHTHOUSE-AUDIT-2026-12-30.md](audits/PLAYWRIGHT-LIGHTHOUSE-AUDIT-2026-12-30.md) — live Playwright + Lighthouse audit (mobile/desktop scores, Core Web Vitals, axe, interactions, links, service worker, contact API).
 - [AGENTS.md](../AGENTS.md) — contributor/agent rules, architecture, deploy and verification.
 - [README.md](../README.md) — repo overview and folder map.
 
