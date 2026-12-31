@@ -1,2 +1,2 @@
-# Exclude repo/audit docs from site deployments (git archive -> wrangler pages deploy)
+# Exclude repo/audit docs from git archives
 *.md export-ignore

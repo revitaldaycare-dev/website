@@ -10,13 +10,13 @@ science\ /
 
 # Tooling metadata - never publish
 *.md
+docs/
 package.json
 package-lock.json
 wrangler.jsonc
 .assetsignore
 .gitignore
 .gitattributes
-.pagesignore
 .github/
 legacy/
 images/.gitkeep

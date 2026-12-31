@@ -1,4 +1,4 @@
-const CACHE_NAME = 'revital-daycare-v5';
+const CACHE_NAME = 'revital-daycare-v6';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -16,9 +16,8 @@ const STATIC_ASSETS = [
   '/assets/img/favicon.png',
   '/assets/img/logo.png',
   '/assets/img/logo-green.png',
-  '/styles.css',
-  '/script.js',
-  '/schemas.js',
+  '/assets/css/legacy.css',
+  '/assets/js/legacy.js',
   '/images/staff-children.webp',
   '/images/og-image.webp',
   '/images/preschool-classroom.webp',

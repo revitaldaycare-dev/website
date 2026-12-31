@@ -7,6 +7,10 @@
 /learning-in-action /learning-in-action/index.html 200
 /learning-in-action/ /learning-in-action/index.html 200
 
+# Legacy asset URLs kept working after moving styles.css and script.js into assets/.
+/styles.css /assets/css/legacy.css 200
+/script.js /assets/js/legacy.js 200
+
 # Legacy pages consolidated into the new design.
 /program.html /year-round-care 301
 /program /year-round-care 301

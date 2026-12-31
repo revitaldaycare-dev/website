@@ -267,10 +267,12 @@ export default {
       NEW_DESIGN_PAGES.has(url.pathname)
     ) {
       headers.set("Cache-Control", "public, max-age=3600, must-revalidate");
-      const stylesheet = NEW_DESIGN_PAGES.has(url.pathname)
-        ? "/assets/css/style.css"
-        : "/styles.css";
-      headers.set("Link", `<${url.origin}${stylesheet}>; rel=preload; as=style`);
+      if (!url.pathname.startsWith("/learning-in-action/")) {
+        const stylesheet = NEW_DESIGN_PAGES.has(url.pathname)
+          ? "/assets/css/style.css"
+          : "/assets/css/legacy.css";
+        headers.set("Link", `<${url.origin}${stylesheet}>; rel=preload; as=style`);
+      }
     } else {
       headers.set("Cache-Control", "public, max-age=3600, must-revalidate");
     }

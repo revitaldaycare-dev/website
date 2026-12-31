@@ -40,7 +40,7 @@ jobs:
 
       - name: Check apex returns 200
         run: |
-          for path in "/" "/year-round-care" "/seasonal-camps" "/enrichment" "/gallery" "/learning-in-action/" "/winnetka" "/sitemap.xml" "/robots.txt" "/llms.txt"; do
+          for path in "/" "/year-round-care" "/seasonal-camps" "/enrichment" "/gallery" "/learning-in-action/" "/winnetka" "/blog/choosing-preschool-winnetka.html" "/blog/prek-kindergarten-readiness.html" "/team/revital-edry.html" "/team/itamar-nadjar.html" "/sitemap.xml" "/robots.txt" "/llms.txt" "/assets/css/legacy.css" "/assets/js/legacy.js" "/styles.css" "/script.js"; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "https://revitaldaycare.com${path}")
             if [ "$code" != "200" ]; then
               echo "FAIL: ${path} returned ${code}"
@@ -49,9 +49,20 @@ jobs:
             echo "OK: ${path} returned ${code}"
           done
 
+      - name: Check retired legacy pages still redirect
+        run: |
+          for path in "/about" "/about.html" "/program" "/programs" "/program.html" "/curriculum" "/environment" "/faq" "/safety" "/blog" "/blog.html" "/parent-reviews" "/reviews" "/contact" "/contact.html" "/woodland-hills" "/canoga-park" "/chatsworth" "/privacy" "/privacy.html"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://revitaldaycare.com${path}")
+            if [ "$code" != "301" ]; then
+              echo "FAIL: ${path} returned ${code}, expected 301"
+              exit 1
+            fi
+            echo "OK: ${path} returned 301"
+          done
+
       - name: Check internal files are not published
         run: |
-          for path in "/.github/workflows/deploy-and-check.yml" "/src/index.js" "/wrangler.jsonc" "/package.json" "/AGENTS.md"; do
+          for path in "/.github/workflows/deploy-and-check.yml" "/src/index.js" "/wrangler.jsonc" "/package.json" "/AGENTS.md" "/README.md" "/schemas.js" "/docs/README.md"; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "https://revitaldaycare.com${path}")
             if [ "$code" != "404" ]; then
               echo "FAIL: ${path} returned ${code}, expected 404"
@@ -86,3 +97,9 @@ jobs:
             exit 1
           fi
           echo "OK: 404 responses are not immutable"
+          sw=$(curl -s -I "https://revitaldaycare.com/sw.js" | grep -i '^cache-control:')
+          if ! echo "$sw" | grep -qi 'no-cache'; then
+            echo "FAIL: /sw.js must be served with Cache-Control: no-cache"
+            exit 1
+          fi
+          echo "OK: /sw.js is no-cache"
