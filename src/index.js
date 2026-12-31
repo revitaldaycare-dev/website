@@ -247,11 +247,14 @@ export default {
 
     const response = await env.ASSETS.fetch(withoutTrackingParameters(request));
     const headers = new Headers(response.headers);
+    const isSuccessful = response.status === 200;
 
-    if (/\.(webp|jpg|jpeg|png|gif|svg|ico)$/i.test(url.pathname)) {
+    if (url.pathname === "/sw.js") {
+      headers.set("Cache-Control", "no-cache");
+    } else if (isSuccessful && /\.(webp|jpg|jpeg|png|gif|svg|ico)$/i.test(url.pathname)) {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
       headers.set("Vary", "Accept");
-    } else if (/\.(css|js)$/i.test(url.pathname)) {
+    } else if (isSuccessful && /\.(css|js)$/i.test(url.pathname)) {
       headers.set(
         "Cache-Control",
         url.pathname.startsWith("/learning-in-action/")

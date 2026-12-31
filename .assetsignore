@@ -17,6 +17,7 @@ wrangler.jsonc
 .gitignore
 .gitattributes
 .pagesignore
+.github/
 legacy/
 images/.gitkeep
 src/

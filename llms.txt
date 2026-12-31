@@ -1,6 +1,6 @@
 # Revital Daycare
-Last-Modified: 2026-12-20
-> Licensed childcare, seasonal camps, and enrichment in Winnetka, CA, for children ages 2 to 6.
+Last-Modified: 2026-12-30
+> Licensed childcare, seasonal camps, and enrichment in Winnetka, CA, for children ages 3 to 5.
 
 ## Brand
 - Name: Revital Daycare
@@ -9,7 +9,7 @@ Last-Modified: 2026-12-20
 - Location: Winnetka, CA
 
 ## Programs
-- [Year-Round Care](https://revitaldaycare.com/year-round-care): Childcare, play-based learning, healthy meals, mindfulness, and life skills for ages 2 to 6
+- [Year-Round Care](https://revitaldaycare.com/year-round-care): Childcare, play-based learning, healthy meals, mindfulness, and life skills for ages 3 to 5
 - [Seasonal Camps](https://revitaldaycare.com/seasonal-camps): Thanksgiving, winter break, and summer camps
 - [Enrichment](https://revitaldaycare.com/enrichment): Small-group process art, science, cooking, nature, mindfulness, and life skills
 - [Gallery](https://revitaldaycare.com/gallery): Photos of children exploring nature, life skills, loose parts, process art, and science
